@@ -33,8 +33,16 @@ a utilização dos objetos compartilhados.
 - ordenação por inserção;
 - ranking dos itens mais emprestados;
 - relatório com totais e média de empréstimos;
+- relatório por categoria com total de itens, disponibilidade e empréstimos;
 - persistência dos dados em arquivo JSON;
 - execução pelo terminal.
+
+## Experimento das buscas
+
+Execute `python3 experimento.py` na pasta do projeto para comparar a média de
+comparações das buscas sequencial e binária em listas fictícias de 100, 1.000 e
+10.000 itens. O experimento usa os algoritmos de `busca_ordenacao.py` e não altera
+os dados do sistema.
 
 ## Funcionalidades futuras
 
@@ -52,5 +60,5 @@ a utilização dos objetos compartilhados.
 
 ## Situação
 
-Primeira versão funcional preparada para a primeira entrega do Projeto
-Integrador.
+Primeira versão funcional entregue e aprovada. O projeto está em desenvolvimento
+para a entrega final do Projeto Integrador.

@@ -32,6 +32,7 @@ def menu_start():
     print("9 - Buscar item com busca binária")
     print("10 - Ranking de itens mais emprestados")
     print("11 - Exibir relatório")
+    print("12 - Relatório por categoria")
     print(20 * "=")
 
 def escolha_start():
@@ -69,6 +70,8 @@ def escolha_start():
             ranking_itens(escolha)
         elif escolha == 11:
             exibir_relatorio(escolha)
+        elif escolha == 12:
+            relatorio_por_categoria(escolha)
         else:
             print("OPÇÃO INVÁLIDA.")
       
@@ -446,6 +449,41 @@ def exibir_relatorio(escolha):
         print(f"Total de empréstimos registrados: {total_emprestimos}")
         print(f"Empréstimos ativos: {emprestimos_ativos}")
         print(f"Média de empréstimos por item: {media_emprestimos:.2f}")
+        print(30 * "=")
+
+
+def relatorio_por_categoria(escolha):
+    if escolha == 12:
+        if len(lista_itens) == 0:
+            print("Nenhum item cadastrado.")
+            return
+
+        categorias = []
+        for item in lista_itens:
+            if item["categoria"] not in categorias:
+                categorias.append(item["categoria"])
+
+        print(30 * "=")
+        print("RELATÓRIO POR CATEGORIA")
+
+        for categoria in categorias:
+            total_itens = 0
+            itens_disponiveis = 0
+            quantidade_emprestimos = 0
+
+            for item in lista_itens:
+                if item["categoria"] == categoria:
+                    total_itens += 1
+                    quantidade_emprestimos += item["quantidade_emprestimos"]
+                    if item["disponivel"]:
+                        itens_disponiveis += 1
+
+            print(30 * "=")
+            print(f"Categoria: {categoria}")
+            print(f"Total de itens: {total_itens}")
+            print(f"Itens disponíveis: {itens_disponiveis}")
+            print(f"Quantidade de empréstimos: {quantidade_emprestimos}")
+
         print(30 * "=")
 
 
